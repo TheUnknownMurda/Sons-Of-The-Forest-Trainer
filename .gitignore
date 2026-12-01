@@ -1,0 +1,14 @@
+# Sorties de compilation
+bin/
+obj/
+dist/
+release/
+
+# Outils locaux
+.claude/
+.vs/
+*.user
+*.suo
+*.lnk
+Thumbs.db
+captures/

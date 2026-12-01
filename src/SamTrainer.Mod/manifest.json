@@ -1,0 +1,13 @@
+{
+  "id": "SamTrainer",
+  "name": "SAM Trainer",
+  "author": "Sam",
+  "version": "1.0.0",
+  "description": "Moteur en jeu du trainer SAM : joueur, armes, inventaire, construction, monde, IA, compagnons, véhicules, téléportation, ESP.",
+  "gameVersion": "",
+  "loaderVersion": "0.8.6",
+  "platform": "Client",
+  "type": "Mod",
+  "url": "",
+  "dependencies": []
+}

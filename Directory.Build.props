@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <Company>TheUnknownMurda</Company>
+    <Product>SAM Trainer</Product>
+    <Copyright>Copyright (c) 2026 TheUnknownMurda</Copyright>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <!-- Dossier du jeu : trouvé par build.ps1, ou donné par la variable SOTF_DIR. -->
+    <GameDir Condition="'$(GameDir)' == ''">$(SOTF_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Sons Of The Forest</GameDir>
+  </PropertyGroup>
+</Project>
