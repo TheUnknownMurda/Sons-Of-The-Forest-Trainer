@@ -90,7 +90,7 @@ Pas encore vérifié en jeu : le multijoueur, le bouton « Sauvegarder », « Vi
 .\build.ps1 -Release     # installateur et version portable, dans release
 ```
 
-Il faut Windows, le SDK .NET 8 ou plus récent, et le jeu avec RedLoader lancé au moins une fois : le mod est compilé contre
+Il faut Windows, le SDK .NET 10, et le jeu avec RedLoader lancé au moins une fois : le mod est compilé contre
 les fichiers que RedLoader prépare à ce moment-là. L'installateur demande [Inno Setup 6.7](https://jrsoftware.org/isdl.php).
 Le jeu est cherché dans Steam ; sinon, `-GameDir "D:\…\Sons Of The Forest"`.
 

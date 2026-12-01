@@ -9,14 +9,14 @@
 ; Aucun droit d'administrateur n'est demandé.
 ; Désinstallation : Paramètres Windows > Applications > SAM Trainer.
 ;
-; Sans fenêtre :  SAM-Trainer-Setup-1.0.0.exe /SILENT /GAMEDIR="D:\Jeux\Sons Of The Forest"
+; Sans fenêtre :  SAM-Trainer-Setup-1.0.1.exe /SILENT /GAMEDIR="D:\Jeux\Sons Of The Forest"
 
 #define AppName "SAM Trainer"
 #define AppExe "SamTrainer.exe"
 #define Repo "https://github.com/TheUnknownMurda/Sons-of-the-Forest-Trainer"
 #define RegKey "Software\SamTrainer"
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.0.1"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\release\app"
@@ -123,9 +123,14 @@ Source: "{#SourceDir}\mod\SamTrainer.dll"; DestDir: "{code:GameDir}\Mods"; Flags
 Source: "{#SourceDir}\mod\manifest.json"; DestDir: "{code:GameDir}\Mods\SamTrainer"; Flags: ignoreversion; Check: HasGame
 
 [InstallDelete]
-; Restes d'une version précédente
-Type: filesandordirs; Name: "{app}\ui"
-Type: filesandordirs; Name: "{app}\mod"
+; Restes d'une version précédente : tout est réinstallé juste après.
+Type: filesandordirs; Name: "{app}\ui"; Check: IsUpgrade
+Type: filesandordirs; Name: "{app}\mod"; Check: IsUpgrade
+Type: filesandordirs; Name: "{app}\fr"; Check: IsUpgrade
+Type: filesandordirs; Name: "{app}\licences"; Check: IsUpgrade
+Type: filesandordirs; Name: "{app}\runtimes"; Check: IsUpgrade
+Type: files; Name: "{app}\*.dll"; Check: IsUpgrade
+Type: files; Name: "{app}\SamTrainer.*.json"; Check: IsUpgrade
 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"; Comment: "Trainer pour Sons of the Forest"
@@ -321,6 +326,12 @@ end;
 function UseRedLoader(): Boolean;
 begin
   Result := RedLoaderReady;
+end;
+
+{ Vrai quand le dossier contient déjà une version installée du trainer. }
+function IsUpgrade(): Boolean;
+begin
+  Result := FileExists(ExpandConstant('{app}\{#AppExe}')) and FileExists(ExpandConstant('{app}\unins000.dat'));
 end;
 
 { Vrai quand c'est nous qui l'avons ajouté : la désinstallation propose alors de le retirer. }

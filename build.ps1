@@ -3,7 +3,7 @@
 #   .\build.ps1 -Release              installateur et version portable, dans « release »
 #   .\build.ps1 -GameDir "D:\...\Sons Of The Forest"
 #   .\build.ps1 -Dev                  ajoute les actions de test au mod
-# Il faut le SDK .NET 8 ou plus récent, et le jeu avec RedLoader déjà lancé une fois
+# Il faut le SDK .NET 10, et le jeu avec RedLoader déjà lancé une fois
 # (c'est lui qui fabrique les fichiers contre lesquels le mod est compilé).
 param([string]$GameDir = '', [switch]$Dev, [switch]$Release)
 $ErrorActionPreference = 'Stop'
@@ -52,7 +52,7 @@ function Add-Licenses([string]$d) {
     Copy-Item installer\THIRD-PARTY-NOTICES.txt "$d\licences\"
     # Avis du moteur .NET livré avec l'application.
     $pack = Get-ChildItem "$env:USERPROFILE\.nuget\packages\microsoft.netcore.app.runtime.win-x64" -Directory -ErrorAction SilentlyContinue |
-        Where-Object Name -like '8.*' | Sort-Object { [version]$_.Name } | Select-Object -Last 1
+        Where-Object Name -like '10.*' | Sort-Object { [version]$_.Name } | Select-Object -Last 1
     if ($pack) {
         Copy-Item "$($pack.FullName)\LICENSE.TXT" "$d\licences\Microsoft .NET.txt"
         Copy-Item "$($pack.FullName)\THIRD-PARTY-NOTICES.TXT" "$d\licences\Microsoft .NET, composants.txt"
