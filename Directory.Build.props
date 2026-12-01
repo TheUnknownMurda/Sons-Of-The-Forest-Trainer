@@ -1,8 +1,8 @@
 <Project>
   <PropertyGroup>
-    <Version>1.0.1</Version>
+    <Version>1.1.0</Version>
     <Company>TheUnknownMurda</Company>
-    <Product>SAM Trainer</Product>
+    <Product>Sons Of The Forest Trainer</Product>
     <Copyright>Copyright (c) 2026 TheUnknownMurda</Copyright>
     <LangVersion>latest</LangVersion>
     <Deterministic>true</Deterministic>

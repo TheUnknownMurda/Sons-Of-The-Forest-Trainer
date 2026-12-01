@@ -1,12 +1,12 @@
 // Faux mod : imite le jeu derrière le canal local pour essayer l'application sans lancer le jeu.
-//   node tools/fakemod.mjs [items.json] [places.json]      puis      dist\SamTrainer.exe --mock
+//   node tools/fakemod.mjs [items.json] [places.json]      puis      dist\SonsOfTheForestTrainer.exe --mock
 import net from 'node:net';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(here, '../src/SamTrainer.App/ui/catalog.js'), 'utf8'), ctx);
+const ctx = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(here, '../src/SonsOfTheForestTrainer.App/ui/catalog.js'), 'utf8'), ctx);
 const rows = ctx.window.CATALOG.flatMap(p => (p.groups || []).flatMap(g => g.rows));
 const load = (f, d) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return d; } };
 const items = load(process.argv[2], []), places = load(process.argv[3], []);
@@ -38,4 +38,4 @@ net.createServer(s => {
       }
     }
   });
-}).listen('//./pipe/SamTrainer.SOTF.v1', () => console.log('faux mod prêt'));
+}).listen('//./pipe/SonsOfTheForestTrainer.v1', () => console.log('faux mod prêt'));

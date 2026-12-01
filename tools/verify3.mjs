@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = process.argv[2];
-const s = net.connect('//./pipe/SamTrainer.SOTF.v1'); s.setEncoding('utf8');
+const s = net.connect('//./pipe/SonsOfTheForestTrainer.v1'); s.setEncoding('utf8');
 let buf = '', hello, tick, actors, rid = 1; const waits = new Map(), toasts = [];
 s.on('error', e => { console.log('ERR', e.message); process.exit(1); });
 s.on('data', d => { buf += d; let i; while ((i = buf.indexOf('\n')) >= 0) { const l = buf.slice(0, i); buf = buf.slice(i + 1); if (!l) continue; const m = JSON.parse(l); if (m.t === 'hello') hello = m; if (m.t === 'tick') tick = m; if (m.t === 'actors') actors = m; if (m.t === 'toast') toasts.push(m.msg); if (m.t === 'res') { waits.get(m.rid)?.(m); waits.delete(m.rid); } } });

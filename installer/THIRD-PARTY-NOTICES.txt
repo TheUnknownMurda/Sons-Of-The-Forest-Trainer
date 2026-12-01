@@ -1,7 +1,7 @@
-SAM Trainer : composants d'autres auteurs
+Sons Of The Forest Trainer : composants d'autres auteurs
 ==========================================
 
-SAM Trainer est un projet non officiel, sans lien avec Endnight Games ni Newnight.
+Sons Of The Forest Trainer est un projet non officiel, sans lien avec Endnight Games ni Newnight.
 Sons of the Forest et ses contenus appartiennent à leurs propriétaires. Aucun fichier du jeu
 n'est distribué ici : les icônes et la carte affichées par le trainer sont lues dans ta copie du jeu.
 

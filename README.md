@@ -1,4 +1,4 @@
-# SAM Trainer, pour Sons of the Forest
+# Sons Of The Forest Trainer
 
 ![Accueil du trainer](docs/accueil.jpg)
 
@@ -7,9 +7,9 @@ Plus de 100 options, les 308 objets du jeu, une carte en direct, et tes sauvegar
 
 ## Installer (pour tout le monde)
 
-1. Télécharge **`SAM-Trainer-Setup-….exe`** dans la [dernière version](../../releases/latest).
+1. Télécharge **`Sons-Of-The-Forest-Trainer-Setup-….exe`** dans la [dernière version](../../releases/latest).
 2. Lance-le et clique sur **Suivant** : le jeu est trouvé tout seul dans Steam.
-3. Ouvre **SAM Trainer**, clique sur **Lancer le jeu**, charge une partie, puis appuie sur **F8**.
+3. Ouvre **Sons Of The Forest Trainer**, clique sur **Lancer le jeu**, charge une partie, puis appuie sur **F8**.
 
 L'installateur ajoute aussi [RedLoader](https://github.com/ToniMacaroni/RedLoader) (le chargeur de mods) s'il manque.
 Rien d'autre à installer, aucun droit d'administrateur. Après l'ajout de RedLoader, le premier lancement
@@ -18,10 +18,13 @@ du jeu prend 1 à 3 minutes : c'est normal.
 > Windows SmartScreen peut afficher « Windows a protégé votre ordinateur » : l'installateur n'est pas
 > signé. Clique sur **Informations complémentaires › Exécuter quand même**.
 
-**Sans installation** : télécharge `SAM-Trainer-…-portable.zip`, décompresse-le où tu veux et lance
-`SamTrainer.exe`. L'accueil a un bouton pour ajouter RedLoader et le mod.
+**Sans installation** : télécharge `Sons-Of-The-Forest-Trainer-…-portable.zip`, décompresse-le où tu veux et lance
+`SonsOfTheForestTrainer.exe`. L'accueil a un bouton pour ajouter RedLoader et le mod.
 
-**Désinstaller** : Paramètres Windows › Applications › SAM Trainer. Le mod est retiré du jeu ; tes réglages
+**Tu avais SAM Trainer (1.0.x) ?** C'est son ancien nom : l'installateur le remplace, et tes réglages et tes copies
+de sauvegardes sont repris.
+
+**Désinstaller** : Paramètres Windows › Applications › Sons Of The Forest Trainer. Le mod est retiré du jeu ; tes réglages
 et tes copies de sauvegardes sont conservés.
 
 ![Installateur](docs/installateur.png)
@@ -68,10 +71,10 @@ et tes copies de sauvegardes sont conservés.
   Préviens les autres joueurs.
 - **Fermer le trainer ne coupe pas les options** : utilise « Tout couper ».
 - Les options marquées **mémorisé** restent dans ta sauvegarde.
-- **Sauvegarder** écrit dans un emplacement à part, « SAM Trainer ». Tes parties ne sont jamais écrasées.
-- Les copies de sauvegardes vont dans `Documents\SamTrainer\Sauvegardes`.
+- **Sauvegarder** écrit dans un emplacement à part, « Sons Of The Forest Trainer ». Tes parties ne sont jamais écrasées.
+- Les copies de sauvegardes vont dans `Documents\Sons Of The Forest Trainer\Sauvegardes`.
 - Les icônes et la carte sont lues dans ta propre copie du jeu au premier lancement, vers
-  `%LOCALAPPDATA%\SamTrainer\cache`.
+  `%LOCALAPPDATA%\SonsOfTheForestTrainer\cache`.
 - Le trainer et le mod se parlent par un canal local réservé à ta session Windows. Aucun port réseau n'est ouvert
   et rien n'est envoyé. Le seul téléchargement est celui de RedLoader (et de Microsoft Edge WebView2 s'il manque à Windows).
 
@@ -96,9 +99,9 @@ Le jeu est cherché dans Steam ; sinon, `-GameDir "D:\…\Sons Of The Forest"`.
 
 | Dossier | Rôle |
 |---|---|
-| `src/SamTrainer.Mod` | Mod RedLoader (C#, .NET 6) : `Core` = registre d'options et canal, `Features` = options |
-| `src/SamTrainer.App` | Application Windows (WPF et WebView2) |
-| `src/SamTrainer.App/ui` | Interface : `catalog.js` décrit les options, `app.js` les affiche |
+| `src/SonsOfTheForestTrainer.Mod` | Mod RedLoader (C#, .NET 6) : `Core` = registre d'options et canal, `Features` = options |
+| `src/SonsOfTheForestTrainer.App` | Application Windows (WPF et WebView2) |
+| `src/SonsOfTheForestTrainer.App/ui` | Interface : `catalog.js` décrit les options, `app.js` les affiche |
 | `installer` | Installateur Inno Setup |
 | `tools` | Aperçu de l'interface sans le jeu (`node tools/preview.mjs`), tests en jeu, images de l'installateur |
 

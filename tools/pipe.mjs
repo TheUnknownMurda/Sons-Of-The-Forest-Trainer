@@ -2,7 +2,7 @@
 // Usage : node tools/pipe.mjs '<json>' ['<json>' …]  — chaque message attend sa réponse.
 import net from 'node:net';
 const msgs = process.argv.slice(2).map(s => JSON.parse(s));
-const s = net.connect('//./pipe/SamTrainer.SOTF.v1');
+const s = net.connect('//./pipe/SonsOfTheForestTrainer.v1');
 let buf = '', rid = 1; const waits = new Map();
 const seen = {};
 s.setEncoding('utf8');

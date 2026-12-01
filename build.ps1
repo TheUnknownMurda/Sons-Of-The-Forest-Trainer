@@ -41,14 +41,14 @@ function Reset-Dir([string]$d) {
 # Le mod et les licences, à côté de l'application.
 function Add-Payload([string]$d) {
     New-Item -ItemType Directory -Force "$d\mod" | Out-Null
-    Copy-Item src\SamTrainer.Mod\bin\Release\net6.0\SamTrainer.dll "$d\mod\" -Force
-    Copy-Item src\SamTrainer.Mod\manifest.json "$d\mod\" -Force
+    Copy-Item src\SonsOfTheForestTrainer.Mod\bin\Release\net6.0\SonsOfTheForestTrainer.dll "$d\mod\" -Force
+    Copy-Item src\SonsOfTheForestTrainer.Mod\manifest.json "$d\mod\" -Force
     Remove-Item "$d\*.xml", "$d\*.pdb" -ErrorAction SilentlyContinue
 }
 
 function Add-Licenses([string]$d) {
     New-Item -ItemType Directory -Force "$d\licences" | Out-Null
-    Copy-Item LICENSE "$d\licences\SAM Trainer.txt"
+    Copy-Item LICENSE "$d\licences\Sons Of The Forest Trainer.txt"
     Copy-Item installer\THIRD-PARTY-NOTICES.txt "$d\licences\"
     # Avis du moteur .NET livré avec l'application.
     $pack = Get-ChildItem "$env:USERPROFILE\.nuget\packages\microsoft.netcore.app.runtime.win-x64" -Directory -ErrorAction SilentlyContinue |
@@ -60,7 +60,7 @@ function Add-Licenses([string]$d) {
 }
 
 function Publish-App([string]$out, [string[]]$options) {
-    dotnet publish src\SamTrainer.App -c Release -r win-x64 -v q -nologo -o $out @options
+    dotnet publish src\SonsOfTheForestTrainer.App -c Release -r win-x64 -v q -nologo -o $out @options
     if ($LASTEXITCODE) { throw "Échec de la compilation de l'application" }
 }
 
@@ -72,7 +72,7 @@ if (-not (Test-Path (Join-Path $GameDir '_Redloader\Game'))) { throw "RedLoader 
 if ($Dev -and $Release) { throw 'Une version publique ne contient pas les actions de test : retire -Dev.' }
 $extra = @("-p:GameDir=$GameDir")
 if ($Dev) { $extra += '-p:Dev=true' }
-dotnet build src\SamTrainer.Mod -c Release -v q -nologo --no-incremental @extra
+dotnet build src\SonsOfTheForestTrainer.Mod -c Release -v q -nologo --no-incremental @extra
 if ($LASTEXITCODE) { throw 'Échec de la compilation du mod' }
 
 # ── Cet ordinateur ───────────────────────────────────────────────
@@ -80,7 +80,7 @@ if (-not $Release) {
     Reset-Dir dist
     Publish-App dist @('--self-contained', 'false', '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true')
     Add-Payload dist
-    Write-Host 'Prêt : dist\SamTrainer.exe'
+    Write-Host 'Prêt : dist\SonsOfTheForestTrainer.exe'
     return
 }
 
@@ -92,16 +92,16 @@ Reset-Dir release
 Publish-App release\app @('--self-contained', 'true')
 Add-Payload release\app
 Add-Licenses release\app
-& (Find-Iscc) /Qp "/DAppVersion=$version" installer\SamTrainer.iss
+& (Find-Iscc) /Qp "/DAppVersion=$version" installer\SonsOfTheForestTrainer.iss
 if ($LASTEXITCODE) { throw "Échec de la compilation de l'installateur" }
 
 # Version portable : un seul programme, sans installation.
-$port = 'release\portable\SAM Trainer'
+$port = 'release\portable\Sons Of The Forest Trainer'
 Publish-App $port @('--self-contained', 'true', '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true', '-p:EnableCompressionInSingleFile=true')
 Add-Payload $port
 Add-Licenses $port
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-[IO.Compression.ZipFile]::CreateFromDirectory("$PSScriptRoot\release\portable", "$PSScriptRoot\release\SAM-Trainer-$version-portable.zip", 'Optimal', $false)
+[IO.Compression.ZipFile]::CreateFromDirectory("$PSScriptRoot\release\portable", "$PSScriptRoot\release\Sons-Of-The-Forest-Trainer-$version-portable.zip", 'Optimal', $false)
 
 Get-ChildItem release -File | ForEach-Object {
     '{0}  {1}  ({2:N1} Mo)' -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name, ($_.Length / 1MB)

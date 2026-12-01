@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ui = path.join(here, '..', 'src', 'SamTrainer.App', 'ui');
+const ui = path.join(here, '..', 'src', 'SonsOfTheForestTrainer.App', 'ui');
 const T = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' };
 http.createServer((q, r) => {
   let f = decodeURIComponent(new URL(q.url, 'http://x').pathname);

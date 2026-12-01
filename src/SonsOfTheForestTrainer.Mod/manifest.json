@@ -1,0 +1,13 @@
+{
+  "id": "SonsOfTheForestTrainer",
+  "name": "Sons Of The Forest Trainer",
+  "author": "Sam",
+  "version": "1.1.0",
+  "description": "Moteur en jeu du trainer : joueur, armes, inventaire, construction, monde, IA, compagnons, véhicules, téléportation, ESP.",
+  "gameVersion": "",
+  "loaderVersion": "0.8.6",
+  "platform": "Client",
+  "type": "Mod",
+  "url": "https://github.com/TheUnknownMurda/Sons-Of-The-Forest-Trainer",
+  "dependencies": []
+}

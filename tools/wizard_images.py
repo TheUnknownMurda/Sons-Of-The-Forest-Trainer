@@ -102,9 +102,9 @@ def banner(scale):
     d = ImageDraw.Draw(im)
     contour(d, 164, 314, k, 4)
     compass(d, 82 * k, 112 * k, 58 * k)
-    text(d, 82 * k, 204 * k, "SAM", font(round(34 * k)), TEXT, 3 * k)
-    text(d, 82 * k, 230 * k, "TRAINER", font(round(13 * k)), EMBER, 5 * k)
-    text(d, 82 * k, 288 * k, "Sons of the Forest", font(round(11 * k), False), MUTE, .3 * k)
+    text(d, 82 * k, 206 * k, "SONS OF", font(round(22 * k)), TEXT, 2.2 * k)
+    text(d, 82 * k, 230 * k, "THE FOREST", font(round(22 * k)), TEXT, 1.6 * k)
+    text(d, 82 * k, 257 * k, "TRAINER", font(round(14 * k)), EMBER, 6 * k)
     d.line([(w * SS - k / 2, 0), (w * SS - k / 2, h * SS)], fill=(37, 49, 43), width=max(1, round(k)))
     return im.resize((w, h), Image.LANCZOS)
 
